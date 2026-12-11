@@ -1,0 +1,22 @@
+{
+  "launch": "2026-12-07",
+  "schedule": [
+    {"date": "2026-12-07", "start": "Post Malone", "target": "Mariah Carey"},
+    {"date": "2026-12-08", "start": "Justin Bieber", "target": "Daft Punk"},
+    {"date": "2026-12-09", "start": "Taylor Swift", "target": "Bad Bunny"},
+    {"date": "2026-12-10", "start": "Elton John", "target": "Travis Scott"},
+    {"date": "2026-12-11", "start": "Ed Sheeran", "target": "Bad Bunny"},
+    {"date": "2026-12-12", "start": "Taylor Swift", "target": "Snoop Dogg"},
+    {"date": "2026-12-13", "start": "Coldplay", "target": "Kacey Musgraves"},
+    {"date": "2026-12-14", "start": "Beyoncé", "target": "Paul McCartney"},
+    {"date": "2026-12-15", "start": "Ariana Grande", "target": "Gorillaz"},
+    {"date": "2026-12-16", "start": "Eminem", "target": "Shakira"},
+    {"date": "2026-12-17", "start": "Dua Lipa", "target": "Kendrick Lamar"},
+    {"date": "2026-12-18", "start": "Billie Eilish", "target": "Lil Wayne"},
+    {"date": "2026-12-19", "start": "Michael Jackson", "target": "Doja Cat"},
+    {"date": "2026-12-20", "start": "David Bowie", "target": "Frank Ocean"},
+    {"date": "2026-12-21", "start": "Miley Cyrus", "target": "The Weeknd"},
+    {"date": "2026-12-22", "start": "Lady Gaga", "target": "J Balvin"},
+    {"date": "2026-12-23", "start": "Rihanna", "target": "Willie Nelson"}
+  ]
+}
