@@ -1,0 +1,275 @@
+# One artist per line. These are always included, on top of the top ListenBrainz artists.
+# Add anyone the game should know about, especially genres ListenBrainz under-counts.
+21 Savage
+Amy Winehouse
+Anderson .Paak
+Ariana Grande
+BLACKPINK
+BTS
+Bad Bunny
+Beyoncé
+Billy Ray Cyrus
+Bon Iver
+Britney Spears
+Bruno Mars
+Burna Boy
+Calvin Harris
+Cardi B
+Coldplay
+Daddy Yankee
+Daft Punk
+Doja Cat
+Dolly Parton
+Dr. Dre
+Drake
+Dua Lipa
+Ed Sheeran
+Elton John
+Eminem
+Halsey
+Ice Spice
+J Balvin
+Jack Harlow
+Janet Jackson
+Johnny Cash
+June Carter Cash
+Justin Bieber
+Katy Perry
+Kendrick Lamar
+Kenny Rogers
+Kim Petras
+Lady Gaga
+Lil Nas X
+Ludacris
+Luis Fonsi
+Mark Ronson
+Megan Thee Stallion
+Michael Jackson
+Morgan Wallen
+Nicki Minaj
+Ozzy Osbourne
+Paul McCartney
+Pharrell
+Post Malone
+Rihanna
+Rosé
+SZA
+Sam Smith
+Selena Gomez
+Shakira
+Snoop Dogg
+Swae Lee
+Taylor Swift
+The Chainsmokers
+The Weeknd
+Tony Bennett
+Travis Scott
+Willie Nelson
+Wizkid
+Wyclef Jean
+Future
+Lil Wayne
+Young Thug
+Gunna
+Lil Baby
+Metro Boomin
+Tyler, The Creator
+A$AP Rocky
+J. Cole
+Chance the Rapper
+Childish Gambino
+Frank Ocean
+Khalid
+Normani
+Chris Brown
+Usher
+Ne-Yo
+Akon
+T-Pain
+Lil Jon
+Pitbull
+Ozuna
+Karol G
+Anuel AA
+Rauw Alejandro
+Peso Pluma
+Feid
+Rosalía
+Tems
+Rema
+Davido
+Ayra Starr
+Jung Kook
+Jennie
+Lisa
+PSY
+Luke Combs
+Kacey Musgraves
+Chris Stapleton
+Kane Brown
+Jelly Roll
+Shaboozey
+Zach Bryan
+Sabrina Carpenter
+Olivia Rodrigo
+Billie Eilish
+Lizzo
+Charli xcx
+Troye Sivan
+Lana Del Rey
+Lorde
+Gorillaz
+David Guetta
+Avicii
+Kygo
+Marshmello
+Diplo
+Major Lazer
+DJ Khaled
+Mariah Carey
+Whitney Houston
+Alicia Keys
+John Legend
+Stevie Wonder
+Queen
+David Bowie
+Mick Jagger
+Aerosmith
+Run-D.M.C.
+Santana
+Rob Thomas
+Sting
+Shaggy
+Sean Paul
+Missy Elliott
+Timbaland
+Nelly
+Kelly Rowland
+Destiny's Child
+Gwen Stefani
+Fergie
+The Black Eyed Peas
+will.i.am
+Jay-Z | f82bcf78-5b69-4622-a5ef-73800768d9ac
+Miley Cyrus | 7e9bd05a-117f-4cce-87bc-e011527a8b18
+DaBaby | 87ae83df-6173-40cc-a0f2-bad543faa6aa
+Lil Uzi Vert
+Playboi Carti
+Roddy Ricch
+Lil Durk
+Polo G
+Juice WRLD
+NBA YoungBoy
+Latto
+GloRilla
+Sexyy Red
+Doechii
+Kodak Black
+Rod Wave
+Don Toliver
+Trippie Redd
+Lil Tecca
+XXXTENTACION
+Lil Peep
+Denzel Curry
+JID
+Baby Keem
+Rick Ross
+Meek Mill
+Wale
+T.I.
+Gucci Mane
+2 Chainz
+Young Jeezy
+Fat Joe
+Busta Rhymes
+Lil Kim
+Eve
+Ja Rule
+Ashanti
+Ciara
+Jason Derulo
+Flo Rida
+Sean Kingston
+Kesha
+Charlie Puth
+Meghan Trainor
+Camila Cabello
+Shawn Mendes
+Lauv
+Zedd
+Jax Jones
+Clean Bandit
+Ellie Goulding
+Rita Ora
+Anne-Marie
+Jessie J
+Tinashe
+Kehlani
+H.E.R.
+Summer Walker
+Jhené Aiko
+6LACK
+Bryson Tiller
+PARTYNEXTDOOR
+Brent Faiyaz
+Daniel Caesar
+Giveon
+Central Cee
+Dave
+Stormzy
+Skepta
+J Hus
+Fred again..
+Anitta
+Myke Towers
+Arcángel
+Bizarrap
+Becky G
+Natti Natasha
+Maluma
+Nicky Jam
+Farruko
+Sech
+Wisin & Yandel
+Romeo Santos
+Asake
+Fireboy DML
+Omah Lay
+CKay
+Tyla
+Luke Bryan
+Florida Georgia Line
+Thomas Rhett
+Blake Shelton
+Carrie Underwood
+Keith Urban
+Tim McGraw
+Garth Brooks
+Lainey Wilson
+HARDY
+Bailey Zimmerman
+Machine Gun Kelly
+Travis Barker
+Blink-182
+Fall Out Boy
+Panic! at the Disco
+twenty one pilots
+Linkin Park
+Imagine Dragons
+OneRepublic
+Maroon 5
+No Doubt
+Lenny Kravitz
+Kid Rock
+Sheryl Crow
+Stevie Nicks
+Carlos Santana
+Mark Knopfler
+Bruce Springsteen
+Bon Jovi
+Ice Cube
+Wu-Tang Clan
+Method Man
+Redman
+Mary J. Blige

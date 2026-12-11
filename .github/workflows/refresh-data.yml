@@ -1,0 +1,64 @@
+name: Refresh music data
+
+# Rebuilds data/artists.json and data/links.json from ListenBrainz + MusicBrainz,
+# keeping hand-written clues, aliases and manual links. Runs on GitHub's computers.
+on:
+  workflow_dispatch:          # "Run workflow" button on the Actions tab
+  schedule:
+    - cron: "17 9 1 * *"      # 1st of every month
+  push:
+    branches: [main]
+    paths: ["tools/seeds.txt", "tools/fixes.json", "tools/build_graph.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore download cache
+        uses: actions/cache@v4
+        with:
+          path: tools/.cache
+          key: music-cache-${{ github.run_id }}
+          restore-keys: music-cache-
+
+      - name: Build the artist web
+        working-directory: tools
+        env:
+          LB_TOKEN: ${{ secrets.LB_TOKEN }}
+          CONTACT: https://github.com/${{ github.repository }}
+        run: |
+          if [ -z "$LB_TOKEN" ]; then
+            echo "::error::Add your ListenBrainz token as a repository secret named LB_TOKEN (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          python3 build_graph.py --out ../build
+          cat ../build/report.txt
+
+      - name: Merge into data/ (keeps clues, aliases, manual links)
+        run: python3 tools/merge_into_data.py build data | tee merge_report.txt
+
+      - name: Save to the site
+        run: |
+          git config user.name "feat-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/artists.json data/links.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Refresh music data ($(date -u +%Y-%m-%d))"
+            git push
+          fi

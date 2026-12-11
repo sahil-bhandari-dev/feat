@@ -46,6 +46,23 @@ An artist only appears in the game if they have at least one link in `links.json
 
 To **add a missing feature**, add a line. To **remove a wrong one**, delete its line, and make sure the line before it still ends with a comma and the last line doesn't.
 
-## Where the data comes from
+## manual_links.json: features the data misses
 
-`artists.json` and `links.json` are built by the Feat. data script from ListenBrainz (popularity) and MusicBrainz (song credits). Hand edits are fine; a future version of the script will keep them through re-runs.
+Same format as `links.json`. Use it for real collaborations that aren't officially credited, or that the databases miss. Example:
+
+```json
+{"a": "Elton John", "b": "Ye", "songs": [{"title": "Good Morning", "plays": 0}]}
+```
+
+Put hand-added links **here, not in `links.json`**: `links.json` is rebuilt automatically, but this file is never overwritten.
+
+## Where the data comes from (and how it refreshes)
+
+`artists.json` and `links.json` are built on GitHub's own computers by the **Refresh music data** action (`.github/workflows/refresh-data.yml`), using the script in `tools/`:
+
+- **Sources:** ListenBrainz (popularity, each artist's songs and everyone credited on them) and MusicBrainz (artist lookups).
+- **When:** automatically on the 1st of each month, whenever `tools/seeds.txt` or `tools/fixes.json` changes, or by hand from the **Actions** tab (Refresh music data, then Run workflow).
+- **What it keeps:** clues, aliases and genres in `artists.json`, everything in `manual_links.json`, and the whole puzzle schedule.
+- **To add an artist:** add their name to `tools/seeds.txt`. Use `Name | MusicBrainz ID` for names that are easy to confuse.
+- **To fix a display name or remove a wrong artist:** edit `tools/fixes.json`.
+- **Setup, once:** the action needs a free ListenBrainz token saved as a repository secret named `LB_TOKEN` (Settings, then Secrets and variables, then Actions).
