@@ -1,22 +1,285 @@
 {
-  "launch": "2026-12-07",
-  "schedule": [
-    {"date": "2026-12-07", "start": "Post Malone", "target": "Mariah Carey"},
-    {"date": "2026-12-08", "start": "Justin Bieber", "target": "Daft Punk"},
-    {"date": "2026-12-09", "start": "Taylor Swift", "target": "Bad Bunny"},
-    {"date": "2026-12-10", "start": "Elton John", "target": "Travis Scott"},
-    {"date": "2026-12-11", "start": "Ed Sheeran", "target": "Bad Bunny"},
-    {"date": "2026-12-12", "start": "Taylor Swift", "target": "Snoop Dogg"},
-    {"date": "2026-12-13", "start": "Coldplay", "target": "Kacey Musgraves"},
-    {"date": "2026-12-14", "start": "Beyoncé", "target": "Paul McCartney"},
-    {"date": "2026-12-15", "start": "Ariana Grande", "target": "Gorillaz"},
-    {"date": "2026-12-16", "start": "Eminem", "target": "Shakira"},
-    {"date": "2026-12-17", "start": "Dua Lipa", "target": "Kendrick Lamar"},
-    {"date": "2026-12-18", "start": "Billie Eilish", "target": "Lil Wayne"},
-    {"date": "2026-12-19", "start": "Michael Jackson", "target": "Doja Cat"},
-    {"date": "2026-12-20", "start": "David Bowie", "target": "Frank Ocean"},
-    {"date": "2026-12-21", "start": "Miley Cyrus", "target": "The Weeknd"},
-    {"date": "2026-12-22", "start": "Lady Gaga", "target": "J Balvin"},
-    {"date": "2026-12-23", "start": "Rihanna", "target": "Willie Nelson"}
-  ]
+ "launch": "2026-12-07",
+ "schedule": [
+  {
+   "date": "2026-12-07",
+   "start": "Post Malone",
+   "target": "Mariah Carey"
+  },
+  {
+   "date": "2026-12-08",
+   "start": "Justin Bieber",
+   "target": "Daft Punk"
+  },
+  {
+   "date": "2026-12-09",
+   "start": "Taylor Swift",
+   "target": "Bad Bunny"
+  },
+  {
+   "date": "2026-12-10",
+   "start": "Elton John",
+   "target": "Travis Scott"
+  },
+  {
+   "date": "2026-12-11",
+   "start": "Ed Sheeran",
+   "target": "Bad Bunny"
+  },
+  {
+   "date": "2026-12-12",
+   "start": "Taylor Swift",
+   "target": "Snoop Dogg"
+  },
+  {
+   "date": "2026-12-13",
+   "start": "Coldplay",
+   "target": "Kacey Musgraves"
+  },
+  {
+   "date": "2026-12-14",
+   "start": "Beyoncé",
+   "target": "Paul McCartney"
+  },
+  {
+   "date": "2026-12-15",
+   "start": "Ariana Grande",
+   "target": "Gorillaz"
+  },
+  {
+   "date": "2026-12-16",
+   "start": "Eminem",
+   "target": "Shakira"
+  },
+  {
+   "date": "2026-12-17",
+   "start": "Dua Lipa",
+   "target": "Kendrick Lamar"
+  },
+  {
+   "date": "2026-12-18",
+   "start": "Billie Eilish",
+   "target": "Lil Wayne"
+  },
+  {
+   "date": "2026-12-19",
+   "start": "Michael Jackson",
+   "target": "Doja Cat"
+  },
+  {
+   "date": "2026-12-20",
+   "start": "David Bowie",
+   "target": "Frank Ocean"
+  },
+  {
+   "date": "2026-12-21",
+   "start": "Miley Cyrus",
+   "target": "The Weeknd"
+  },
+  {
+   "date": "2026-12-22",
+   "start": "Lady Gaga",
+   "target": "J Balvin"
+  },
+  {
+   "date": "2026-12-23",
+   "start": "Rihanna",
+   "target": "Willie Nelson"
+  },
+  {
+   "date": "2026-12-24",
+   "start": "Christina Aguilera",
+   "target": "Eric Clapton"
+  },
+  {
+   "date": "2026-12-25",
+   "start": "Burna Boy",
+   "target": "Gwen Stefani"
+  },
+  {
+   "date": "2026-12-26",
+   "start": "Zedd",
+   "target": "Johnny Cash"
+  },
+  {
+   "date": "2026-12-27",
+   "start": "Lady Gaga",
+   "target": "Disclosure"
+  },
+  {
+   "date": "2026-12-28",
+   "start": "A$AP Rocky",
+   "target": "Mariah Carey"
+  },
+  {
+   "date": "2026-12-29",
+   "start": "Bon Iver",
+   "target": "Calvin Harris"
+  },
+  {
+   "date": "2026-12-30",
+   "start": "Marshmello",
+   "target": "Doja Cat"
+  },
+  {
+   "date": "2026-12-31",
+   "start": "Michael Jackson",
+   "target": "Bruno Mars"
+  },
+  {
+   "date": "2027-01-01",
+   "start": "Ariana Grande",
+   "target": "Gorillaz"
+  },
+  {
+   "date": "2027-01-02",
+   "start": "Dua Lipa",
+   "target": "Zach Bryan"
+  },
+  {
+   "date": "2027-01-03",
+   "start": "Lorde",
+   "target": "Rema"
+  },
+  {
+   "date": "2027-01-04",
+   "start": "Travis Scott",
+   "target": "Willie Nelson"
+  },
+  {
+   "date": "2027-01-05",
+   "start": "Lil Nas X",
+   "target": "Charli xcx"
+  },
+  {
+   "date": "2027-01-06",
+   "start": "Childish Gambino",
+   "target": "Phoebe Bridgers"
+  },
+  {
+   "date": "2027-01-07",
+   "start": "John Mayer",
+   "target": "J. Cole"
+  },
+  {
+   "date": "2027-01-08",
+   "start": "James Blake",
+   "target": "Kacey Musgraves"
+  },
+  {
+   "date": "2027-01-09",
+   "start": "Fall Out Boy",
+   "target": "Johnny Cash"
+  },
+  {
+   "date": "2027-01-10",
+   "start": "Jack Harlow",
+   "target": "Zach Bryan"
+  },
+  {
+   "date": "2027-01-11",
+   "start": "Gwen Stefani",
+   "target": "A$AP Rocky"
+  },
+  {
+   "date": "2027-01-12",
+   "start": "Calvin Harris",
+   "target": "Lorde"
+  },
+  {
+   "date": "2027-01-13",
+   "start": "The Weeknd",
+   "target": "Sting"
+  },
+  {
+   "date": "2027-01-14",
+   "start": "Christina Aguilera",
+   "target": "Paul McCartney"
+  },
+  {
+   "date": "2027-01-15",
+   "start": "Frank Ocean",
+   "target": "David Bowie"
+  },
+  {
+   "date": "2027-01-16",
+   "start": "Daddy Yankee",
+   "target": "Bon Iver"
+  },
+  {
+   "date": "2027-01-17",
+   "start": "Charli xcx",
+   "target": "Eric Clapton"
+  },
+  {
+   "date": "2027-01-18",
+   "start": "Nicki Minaj",
+   "target": "Miley Cyrus"
+  },
+  {
+   "date": "2027-01-19",
+   "start": "Ye",
+   "target": "Kygo"
+  },
+  {
+   "date": "2027-01-20",
+   "start": "ROSALÍA",
+   "target": "Imagine Dragons"
+  },
+  {
+   "date": "2027-01-21",
+   "start": "Selena Gomez",
+   "target": "Fred again.."
+  },
+  {
+   "date": "2027-01-22",
+   "start": "The Notorious B.I.G.",
+   "target": "Marshmello"
+  },
+  {
+   "date": "2027-01-23",
+   "start": "John Mayer",
+   "target": "Beck"
+  },
+  {
+   "date": "2027-01-24",
+   "start": "Camila Cabello",
+   "target": "Rema"
+  },
+  {
+   "date": "2027-01-25",
+   "start": "Kendrick Lamar",
+   "target": "Fall Out Boy"
+  },
+  {
+   "date": "2027-01-26",
+   "start": "Rihanna",
+   "target": "James Blake"
+  },
+  {
+   "date": "2027-01-27",
+   "start": "Mac Miller",
+   "target": "Britney Spears"
+  },
+  {
+   "date": "2027-01-28",
+   "start": "J. Cole",
+   "target": "Shawn Mendes"
+  },
+  {
+   "date": "2027-01-29",
+   "start": "Selena Gomez",
+   "target": "2Pac"
+  },
+  {
+   "date": "2027-01-30",
+   "start": "Fred again..",
+   "target": "Sting"
+  },
+  {
+   "date": "2027-01-31",
+   "start": "David Bowie",
+   "target": "James Blake"
+  }
+ ]
 }

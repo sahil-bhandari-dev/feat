@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feat.</title>
+<title>Feat. · A daily music game</title>
+<meta name="description" content="Connect two artists through the songs they're featured on. One puzzle a day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://feat.wtf/">
+<meta property="og:title" content="Feat. · A daily music game">
+<meta property="og:description" content="Connect two artists through the songs they're featured on. One puzzle a day.">
+<meta property="og:image" content="https://feat.wtf/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://feat.wtf/og.png">
+<meta name="theme-color" content="#141310">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="A daily music puzzle game styled like a screen-printed gig poster. Each day's two artists are billed as an opening act and a headliner; players connect them through credited song features, working from either end, with liner notes, clue hints, a soundcheck signal meter and Sir Barry, a snobby monocled record who roasts misses. Results come as a ticket stub with a shareable emoji line. It resembles six degrees of separation and daily games like Wordle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Special+Elite&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -647,7 +661,7 @@ function shareText(){
   const steps=S.won?S.full.length-1:0,over=steps-S.par;
   const verdict=S.won?(over===0?"On par":`${over} over par`):"Chain broken";
   const sc=score();
-  return `${BRAND[NAME].text} #${S.num} 🎧\n${S.start} → ${S.target}\n${S.log.map(k=>em[k]).join("")}\n${S.won?`Score ${sc.total.toLocaleString()} · ${sc.rank}\nLinked in ${steps} · Par ${S.par} · ${verdict}`:`${verdict} · Par ${S.par}`}`;
+  return `${BRAND[NAME].text} #${S.num} 🎧\n${S.start} → ${S.target}\n${S.log.map(k=>em[k]).join("")}\n${S.won?`Score ${sc.total.toLocaleString()} · ${sc.rank}\nLinked in ${steps} · Par ${S.par} · ${verdict}`:`${verdict} · Par ${S.par}`}\nfeat.wtf`;
 }
 function finish(won,quiet){
   S.done=true;S.won=won;if(!won)S.full=null;if(!S.t1)S.t1=Date.now();
