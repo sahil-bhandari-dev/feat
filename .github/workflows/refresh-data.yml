@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
 
       - name: Restore download cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: tools/.cache
           key: music-cache-${{ github.run_id }}
@@ -48,6 +48,13 @@ jobs:
           python3 build_graph.py --out ../build
           cat ../build/report.txt
 
+      - name: Save download cache (even if a later step fails)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: tools/.cache
+          key: music-cache-${{ github.run_id }}
+
       - name: Merge into data/ (keeps clues, aliases, manual links)
         run: python3 tools/merge_into_data.py build data | tee merge_report.txt
 
@@ -60,5 +67,10 @@ jobs:
             echo "No data changes."
           else
             git commit -m "Refresh music data ($(date -u +%Y-%m-%d))"
-            git push
+            # Other commits may have landed while this ran; replay ours on top.
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && exit 0
+              sleep 10
+            done
+            exit 1
           fi
