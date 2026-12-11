@@ -309,7 +309,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
       <button class="ctl" id="sideBtn">Switch ends</button>
       <button class="ctl" id="notesBtn">Liner notes</button>
       <button class="ctl" id="hintBtn">Hint</button>
-      <button class="ctl" id="giveBtn">Give up</button>
+      <button class="ctl" id="giveBtn" hidden>Give up</button>
     </div>
     <div class="scrub"><span id="mvA"></span><div class="bar"><i id="mvBar"></i></div><span id="mvB"></span></div>
   </div>
@@ -367,6 +367,7 @@ body{padding-bottom:250px}
 .field svg{top:14px}
 .go{height:46px;font-size:18px;padding:0 16px}
 .sug{bottom:52px}
+.ctl[hidden]{display:none}.ctrls:has(#giveBtn[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
 .ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;padding-bottom:0;overflow:visible}
 .ctl{min-height:36px;font-size:15px;padding:0 4px;border-width:2px}
 .goal .clock{flex:none;font-family:"Anton",Impact,sans-serif;font-size:18px;color:var(--paper);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
@@ -494,6 +495,8 @@ const LINES={
  switch:["Starting from the other end? Cute.","Flipping sides won't fix your taste."],
  hot:["One away?! Don't you DARE.","My monocle is fogging up. Stop it."],
  win:["Fine. Bravo. *one slow clap*","Ugh. Well done. Tell no one I said that.","Acceptable. Barely. *adjusts monocle*"],
+ offer:["Two minutes. Tick tock. The white flag is RIGHT there, darling.","Struggling? There's a button for that now. Go on. Press it.","I've unlocked surrender for you. You're welcome."],
+ quit:["Called it. I CALLED it. HAHAHA.","Surrender accepted. Your taste, however, is not.","A white flag! How very... you."],
  lose:["HAHAHAHA. Out of moves! Oh, delightful!","Signal lost. Much like your taste.","Better luck tomorrow. You'll need all of it."]};
 const pick=k=>LINES[k][Math.floor(Math.random()*LINES[k].length)];
 let mzGenre="pop",mzTimer;
@@ -535,7 +538,13 @@ function start(i,num){
   $("cards").textContent=`Cards ${Object.keys(cards).length}/${NAMES.length}`;
   if(!S.moves){setMsg("");clearTimeout(start.t);start.t=setTimeout(()=>{if(!S.moves&&!S.done)nudge()},20000)}
 }
-function clockTick(){if(!S)return;const t=S.t0?Math.floor(((S.t1||Date.now())-S.t0)/1000):0;$("clock").textContent=`${Math.floor(t/60)}:${pad(t%60)}`;$("clock").style.color=t>=300?"var(--mut)":t>=180?"var(--yel)":""}
+const GRACE=120;
+function clockTick(){if(!S)return;if(!S.g0)S.g0=Date.now();
+  const el=Math.max(0,Math.floor(((S.t1||Date.now())-S.g0)/1000)),t=el<GRACE?GRACE-el:el;
+  $("clock").textContent=`${Math.floor(t/60)}:${pad(t%60)}`;$("clock").style.color=el<GRACE?(el>=GRACE-15?"var(--red)":""):el>=300?"var(--mut)":"var(--yel)";
+  const gb=$("giveBtn"),show=!S.done&&el>=GRACE;
+  if(gb.hidden===show){gb.hidden=!show;if(show){gb.classList.add("nudge");if(clockTick.armed)react("offer","bob","idle","down")}}
+  clockTick.armed=true}
 setInterval(clockTick,500);
 function nudge(){if(S.done||S.ch[0].length>1||S.ch[1].length>1)return;const b=$("sideBtn");b.classList.remove("nudge");void b.offsetWidth;b.classList.add("nudge");
   $("quip").textContent=`Never heard of ${cur()}? Of course you haven't. Press SWITCH ENDS, darling.`}
@@ -739,7 +748,7 @@ $("goBtn").addEventListener("click",submit);
 $("hintBtn").addEventListener("click",hint);
 $("notesBtn").addEventListener("click",notes);
 $("sideBtn").addEventListener("click",()=>{if(S.done)return;S.side=1-S.side;$("notes").innerHTML="";$("sug").innerHTML="";items=[];render();setMsg("");mzGenre=GOF[cur()]||"pop";react("switch","spin","happy","up")});
-$("giveBtn").addEventListener("click",()=>{if(!S.done)finish(false)});
+$("giveBtn").addEventListener("click",()=>{if(!S.done){finish(false);react("quit","shake","miss","down")}});
 $("pz").addEventListener("click",e=>{const b=e.target.closest("button");if(b){start(+b.dataset.k,+b.dataset.k+1);scrollTo({top:0,behavior:"smooth"})}});
 if($("namepick"))$("namepick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setName(b.dataset.n)});
 $("copyBtn").addEventListener("click",async()=>{
