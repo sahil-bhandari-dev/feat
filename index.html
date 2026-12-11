@@ -295,7 +295,6 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
       <button class="ctl" id="sideBtn">Switch ends</button>
       <button class="ctl" id="notesBtn">Liner notes</button>
       <button class="ctl" id="hintBtn">Hint</button>
-      <button class="ctl" id="backBtn">Back up</button>
       <button class="ctl" id="giveBtn">Give up</button>
     </div>
     <div class="scrub"><span id="mvA"></span><div class="bar"><i id="mvBar"></i></div><span id="mvB"></span></div>
@@ -354,8 +353,8 @@ body{padding-bottom:250px}
 .field svg{top:14px}
 .go{height:46px;font-size:18px;padding:0 16px}
 .sug{bottom:52px}
-.ctrls{margin-top:8px;padding-bottom:2px;align-items:center}
-.ctl{min-height:34px;font-size:14px;padding:0 10px}
+.ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;padding-bottom:0;overflow:visible}
+.ctl{min-height:36px;font-size:15px;padding:0 4px;border-width:2px}
 .goal .clock{flex:none;font-family:"Anton",Impact,sans-serif;font-size:18px;color:var(--paper);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
 .goal .mv{flex:none;font-family:"Special Elite","Courier New",monospace;font-size:13px;white-space:nowrap;color:var(--mut)}
 .scrub{display:none}
@@ -608,7 +607,6 @@ function render(){
   $("chain").innerHTML=h;
   $("qcount").textContent=S.full?`${S.full.length-1} links`:`${total-2} link${total-2===1?"":"s"} so far`;
   $("play").hidden=S.done;document.body.classList.toggle("done",!!S.done);
-  $("backBtn").disabled=S.ch[S.side].length<2;
   $("guess").placeholder=`Artist or song with ${cur()}`;
   {const lv=S.hintLv[cur()+">"+tip(1-S.side)]||0;$("hintBtn").textContent=lv===0||lv>=3?"Hint":lv===1?"Next clue":"Reveal name"}
   $("mvA").textContent=`${S.moves} moves`;$("mvB").textContent=`${S.max-S.moves} left`;
@@ -746,7 +744,7 @@ function drawPlaylist(){
   const tabs=[...$("ptabs").children];tabs[0].hidden=!S.won;if(!S.won)PL="par";
   tabs.forEach(b=>{const on=b.dataset.p===PL;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   $("bestRoute").innerHTML=songsOf(curPath()).map((t,k)=>{const q=encodeURIComponent(`${t.song} ${t.a} ${t.b}`.replace(/\(.*?\)/g,""));
-    return `<li class="tr"><span class="n">${k+1}</span>${art(t.b)}<span><span class="nm">${esc(t.song)}</span><span class="sub">${esc(t.a)} with ${esc(t.b)}</span></span><span class="ls"><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a><a href="https://music.youtube.com/search?q=${q}" target="_blank" rel="noopener">YouTube</a></span></li>`}).join("");
+    return `<li class="tr"><span class="n">${k+1}</span>${art(t.b)}<span><span class="nm">${esc(t.b)}</span><span class="sub"><em>"${esc(t.song)}"</em> with ${esc(t.a)}</span></span><span class="ls"><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a><a href="https://music.youtube.com/search?q=${q}" target="_blank" rel="noopener">YouTube</a></span></li>`}).join("");
 }
 $("ptabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){PL=b.dataset.p;drawPlaylist()}});
 $("copyList").addEventListener("click",async()=>{
@@ -787,7 +785,6 @@ $("guess").addEventListener("keydown",e=>{
 });
 $("sug").addEventListener("mousedown",e=>{const b=e.target.closest("button");if(b){e.preventDefault();choose(items[+b.dataset.k])}});
 $("goBtn").addEventListener("click",submit);
-$("backBtn").addEventListener("click",back);
 $("hintBtn").addEventListener("click",hint);
 $("notesBtn").addEventListener("click",notes);
 $("sideBtn").addEventListener("click",()=>{if(S.done)return;S.side=1-S.side;$("notes").innerHTML="";$("sug").innerHTML="";items=[];render();setMsg("");mzGenre=GOF[cur()]||"pop";react("switch","spin","happy","up")});
