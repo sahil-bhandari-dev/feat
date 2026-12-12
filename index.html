@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 </style>
 <div class="wrap">
   <header class="topbar">
-    <div class="brand" id="brand"></div>
+    <div class="brandwrap"><div class="brand" id="brand"></div><button class="qbtn" id="helpBtn" aria-label="How to play">?</button></div>
     <div class="tb"><span class="stamp" id="solved"></span><span class="stamp" id="cards"></span></div>
   </header>
 </div>
@@ -89,13 +89,6 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
     <div class="act"><div><span class="lbl">Opening act</span><b id="startName"></b></div><div id="startArt"></div></div>
     <div class="feat"><b>Feat.</b><span>? ? ?</span></div>
     <div class="act"><div><span class="lbl">Headliner</span><b id="targetName"></b></div><div id="targetArt"></div></div>
-    <details class="how"><summary>How to play</summary>
-      <ol>
-        <li>Name someone who's featured with the artist you're on.</li>
-        <li>Reach anyone who's featured with the other end and the chain completes. Fewest links wins.</li>
-        <li>Stuck? Switch ends.</li>
-      </ol>
-    </details>
   </div>
 </section>
 
@@ -214,7 +207,18 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 <footer class="wrap foot">
   <p id="archNote">One Feat. a day. New bill at midnight.</p>
   <p class="credit">Made by Sahil · <a href="https://www.instagram.com/sahil.bhandari_/" target="_blank" rel="noopener">@sahil.bhandari_</a></p>
-  <div class="testbox" id="testbox" hidden>
+  <div class="howpop" id="howPop" hidden role="dialog" aria-modal="true" aria-labelledby="howT">
+  <div class="howcard">
+    <div class="howmz" id="howMz" aria-hidden="true"></div>
+    <h2 id="howT">How to play</h2>
+    <p class="howline">Get from the <b>opening act</b> to the <b>headliner</b> by naming artists who've featured together. Fewest links wins.</p>
+    <div class="howex"><span>Elton John</span><i>feat.</i><span class="hl">Ed Sheeran</span><i>feat.</i><span>Travis Scott</span></div>
+    <p class="howsub">Watch the <b>Soundcheck</b>: it heats up as you get closer. One puzzle a day.</p>
+    <p class="howbarry">"Try not to embarrass yourself." <span>Sir Barry</span></p>
+    <button class="howgo" id="howGo">Let's play</button>
+  </div>
+</div>
+<div class="testbox" id="testbox" hidden>
     <span class="lbl">Test mode: any puzzle</span>
     <div class="pz" id="pz"></div>
     <div class="namepick" id="namepick"><span class="lbl">Name</span><button data-n="feat">Feat.</button><button data-n="six">Six Feats</button></div>
@@ -352,6 +356,18 @@ body{padding-bottom:250px}
 .bubble{padding:4px 10px;font-size:14px;line-height:1.3;box-shadow:2px 2px 0 var(--ink)}
 .bubble::before{display:inline;margin-right:6px;font-size:13px}
 .bubble::after{bottom:auto;top:12px}
+.qbtn{width:34px;height:34px;border-radius:50%;border:3px solid var(--paper);background:transparent;color:var(--paper);font:22px/1 Anton,Impact,sans-serif;cursor:pointer;flex:none}.qbtn:hover{background:var(--paper);color:var(--ink)}
+.howpop{position:fixed;inset:0;background:rgba(10,9,8,.78);display:grid;place-items:center;z-index:50;padding:18px}.howpop[hidden]{display:none}
+.howcard{position:relative;background:var(--paper);color:var(--ink);max-width:400px;width:100%;padding:30px 24px 22px;box-shadow:10px 10px 0 #000;transform:rotate(-1deg);animation:popin .25s ease-out}
+@keyframes popin{from{transform:rotate(-1deg) scale(.9);opacity:0}}
+.howmz{position:absolute;right:-14px;top:-40px;width:92px;height:92px;border-radius:50%;background:var(--yel);border:3px solid var(--ink);overflow:hidden;display:grid;place-items:center;transform:rotate(8deg)}.howmz svg{width:98px;margin-top:10px}
+.howcard h2{font:44px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 12px}
+.howline{font:700 17px/1.45 "Courier Prime","Courier New",monospace;margin:0 0 16px}
+.howex{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px}.howex span{background:var(--ink);color:var(--paper);font:17px Anton,Impact,sans-serif;text-transform:uppercase;padding:4px 8px}.howex span.hl{background:var(--red);color:var(--ink)}.howex i{font:15px "Special Elite","Courier New",monospace}
+.howsub{font:15px/1.4 "Courier Prime","Courier New",monospace;margin:0 0 12px}
+.howbarry{font:15px "Special Elite","Courier New",monospace;margin:0 0 18px}.howbarry span{color:var(--red);margin-left:6px}
+.howgo{width:100%;background:var(--red);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font:26px Anton,Impact,sans-serif;text-transform:uppercase;padding:10px;cursor:pointer}
+.brandwrap{display:flex;align-items:center;gap:12px}
 .goal{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:5px 8px;margin-bottom:6px;min-height:34px}
 .gtxt{flex:1;font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-size:14px;line-height:1.25}
 .gtxt b{font-family:"Anton",Impact,sans-serif;font-weight:400;font-size:16px;letter-spacing:.02em;text-transform:uppercase;color:var(--yel)}
@@ -528,6 +544,8 @@ function start(i,num){
   S={i,num:num||i+1,start:a,target:b,par:PAR[i],max:PAR[i]+4,ch:[[a],[b]],side:0,missBy:{},notesSeen:{},hintLv:{},log:[],moves:0,done:false,won:false,full:null};
   if(!TEST){try{const o=JSON.parse(localStorage.getItem("fc-play3-"+DKEY)||"null");if(o&&o.start===a&&o.target===b)S=o}catch(e){}}
   $("guess").value="";$("sug").innerHTML="";$("notes").innerHTML="";setMsg("");$("res").hidden=true;lastLen=1;
+  $("howMz").innerHTML=mascotSVG("smug");
+  {let seen=0;try{seen=localStorage.getItem("fc-seen")}catch(e){}if(!seen)openHow()}
   $("startArt").innerHTML=art(a);$("targetArt").innerHTML=art(b);
   $("startName").textContent=a;$("targetName").textContent=b;
   $("par").textContent=S.par;$("diff").textContent=diff(S.par);
@@ -665,6 +683,11 @@ function score(){
   const total=Math.max(0,lines.reduce((t,l)=>t+l[1],0));
   return {total,rank:RANKS.find(r=>total>=r[0])[1],lines};
 }
+function openHow(){$("howPop").hidden=false;$("howGo").focus()}
+function closeHow(){$("howPop").hidden=true;try{localStorage.setItem("fc-seen","1")}catch(e){}if(!S.done)$("guess").focus()}
+$("helpBtn").addEventListener("click",openHow);$("howGo").addEventListener("click",closeHow);
+$("howPop").addEventListener("click",e=>{if(e.target.id==="howPop")closeHow()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("howPop").hidden)closeHow()});
 function shareText(){
   const em={g:"🟩",m:"🟥",b:"↩️",h:"💡",l:"📀"};
   const steps=S.won?S.full.length-1:0,over=steps-S.par;
